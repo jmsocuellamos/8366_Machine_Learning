@@ -639,6 +639,91 @@ footer{margin-top:72px;background:var(--void);color:var(--on-void-dim);padding:3
 .to-top.show{opacity:1;pointer-events:auto;transform:none}
 .to-top:hover{background:var(--txt0)}
 @media (prefers-reduced-motion:reduce){.tile,.tile:hover{transition:none;transform:none}}
+
+/* ══════════════════ MATERIALES: TARJETAS CON CABECERA ILUSTRADA ══════════════════ */
+.grid{gap:22px}
+.tile{border-radius:18px;border:1px solid var(--rule);box-shadow:0 2px 6px rgba(15,17,21,.04)}
+.tile::before{display:none}
+.tile[data-level="basico"]{--lv:var(--dot0);--lvt:var(--txt0);--lvw:var(--wash0);--lvf:33.3%}
+.tile[data-level="intermedio"]{--lv:var(--dot1);--lvt:var(--txt1);--lvw:var(--wash1);--lvf:66.6%}
+.tile[data-level="avanzado"]{--lv:var(--dot3);--lvt:var(--txt3);--lvw:var(--wash3);--lvf:100%}
+.tile:not([open]):hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(15,17,21,.13);border-color:var(--lv)}
+
+.face{padding:0 0 22px;min-height:0;gap:0}
+/* Cabecera de color con el icono grande */
+.face-top{
+  position:relative;height:178px;align-items:center;justify-content:center;
+  background:
+    radial-gradient(circle at 50% 58%,#fff 0 58px,transparent 59px),
+    radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--lv) 22%,transparent),transparent 60%),
+    linear-gradient(160deg,var(--lvw),color-mix(in srgb,var(--lv) 14%,#fff));
+  border-bottom:3px solid var(--lv);overflow:hidden;
+}
+.face-top::after{ /* puntos decorativos, como el k-medias de la portada */
+  content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;
+  background-image:radial-gradient(var(--lv) 1.4px,transparent 1.6px);
+  background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(90deg,#000,transparent 45%);mask-image:linear-gradient(90deg,#000,transparent 45%);
+}
+.glyph{width:96px;height:96px;margin-top:10px;position:relative;z-index:1;
+  filter:drop-shadow(0 6px 10px rgba(15,17,21,.12))}
+.glyph svg{width:96px;height:96px}
+.tile:not([open]):hover .glyph{transform:scale(1.12) rotate(-3deg)}
+.num{
+  position:absolute;right:16px;bottom:-10px;z-index:0;
+  font-size:84px;line-height:1;color:var(--lv)!important;opacity:.22;letter-spacing:-.05em;
+}
+.face-mid{padding:20px 24px 0;gap:8px}
+.t-title{font-size:23px}
+.face-foot{margin:18px 24px 0;padding-top:16px;min-height:0}
+/* Nivel: etiqueta flotante sobre la cabecera + medidor de dificultad */
+.tag{
+  position:absolute;top:16px;left:16px;z-index:2;
+  background:#fff;color:var(--lvt);border:1px solid color-mix(in srgb,var(--lv) 40%,#fff);
+  padding:6px 12px 6px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(15,17,21,.08);
+  font-size:13.5px;
+}
+.tag::before{display:none}
+.tag::after{
+  content:"";width:36px;height:8px;border-radius:4px;flex:none;
+  background:
+    linear-gradient(90deg,var(--lv) var(--lvf),transparent var(--lvf)),
+    linear-gradient(90deg,color-mix(in srgb,var(--lv) 22%,#fff) 0 30%,transparent 30% 35%,color-mix(in srgb,var(--lv) 22%,#fff) 35% 65%,transparent 65% 70%,color-mix(in srgb,var(--lv) 22%,#fff) 70%);
+  -webkit-mask-image:linear-gradient(90deg,#000 0 30%,transparent 30% 35%,#000 35% 65%,transparent 65% 70%,#000 70%);
+          mask-image:linear-gradient(90deg,#000 0 30%,transparent 30% 35%,#000 35% 65%,transparent 65% 70%,#000 70%);
+}
+.count{font-size:15px;color:var(--lvt);font-weight:500}
+.open-hint{
+  opacity:1;transform:none;margin:14px 24px 0;align-self:flex-start;
+  background:var(--lvw);color:var(--lvt);border-radius:999px;padding:7px 14px;font-weight:500;
+  transition:background .18s,color .18s;
+}
+.tile:not([open]):hover .open-hint{background:var(--lv);color:#fff}
+
+/* Abierta: cabecera compacta en horizontal */
+.tile[open]{border-color:var(--lv)}
+.tile[open] .face{padding-bottom:18px}
+.tile[open] .face-top{height:110px;justify-content:flex-start;padding-left:24px;
+  background:linear-gradient(100deg,var(--lvw),color-mix(in srgb,var(--lv) 14%,#fff))}
+.tile[open] .glyph{width:82px;height:82px;margin:0;background:#fff;border-radius:50%;padding:8px}
+.tile[open] .glyph svg{width:66px;height:66px}
+.tile[open] .num{font-size:64px;bottom:-6px;right:210px}
+.tile[open] .tag{top:55px;transform:translateY(-50%);left:122px}
+.tile[open] .face-mid{padding-top:18px}
+.tile[open] .t-title{font-size:27px}
+.tile[open] .face-foot{border-top:0;padding-top:0;margin-top:10px}
+.tile[open] .open-hint{position:absolute;top:55px;right:24px;margin:0;transform:translateY(-50%);
+  background:var(--lv);color:#fff;font-size:0;gap:0;padding:9px 16px}
+.tile[open] .open-hint::before{content:"Cerrar";font-size:14px}
+.tile[open] .open-hint::after{font-size:15.5px;margin-left:7px}
+/* Tarjetas cerradas de la misma altura, con el botón abajo */
+.grid{align-items:stretch}
+.tile:not([open]) .face{height:100%}
+.tile:not([open]) .face-mid{flex:0 0 auto;padding-bottom:18px}
+.tile:not([open]) .face-foot{margin-top:auto}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}.face-top{height:150px}
+  .tile[open] .face-top{padding-left:24px}.tile[open] .tag{display:none}}
 </style>
 </head>
 <body>
