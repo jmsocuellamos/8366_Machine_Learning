@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Machine Learning · Curso 2026–2027</title>
+<title>Machine Learning para Clasificación · Curso 2026–2027</title>
 <meta name="description" content="Curso de Machine Learning: 9 módulos y 44 cuadernos de Google Colab, de la carga de datos al despliegue de modelos."/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%234fa3e0' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%234fa3e0'/%3E%3C/svg%3E"/>
-<meta property="og:title" content="Machine Learning · Curso 2026–2027"/>
+<meta property="og:title" content="Machine Learning para Clasificación · Curso 2026–2027"/>
 <meta property="og:description" content="Curso de Machine Learning: 9 módulos y 44 cuadernos de Google Colab, de la carga de datos al despliegue de modelos."/>
 <meta property="og:type" content="website"/>
 <meta name="theme-color" content="#0d1117"/>
@@ -828,6 +828,34 @@ section[id],header[id]{scroll-margin-top:84px}
 }
 .comp{padding:76px 0 0}
 .comp .pillars{margin-top:0}
+
+/* ══════════════════ TÍTULO Y FONDO DEL MENÚ ══════════════════ */
+.cover h1{font-size:clamp(40px,6vw,84px)}
+.sn-brand b{font-size:18px;line-height:1.25}
+.sidenav{
+  background:
+    radial-gradient(140% 50% at 0% 0%,rgba(79,163,224,.35),transparent 60%),
+    radial-gradient(120% 45% at 100% 100%,rgba(148,103,189,.45),transparent 60%),
+    linear-gradient(180deg,#123a63 0%,#1b2f6b 48%,#2e2468 100%);
+  border-right:0;box-shadow:4px 0 24px rgba(15,17,21,.18);
+}
+.sidenav::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;
+  background-image:radial-gradient(#ffffff 1.2px,transparent 1.5px);background-size:20px 20px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 35%,transparent 70%,#000);
+          mask-image:linear-gradient(180deg,#000,transparent 35%,transparent 70%,#000);
+}
+.sidenav>*{position:relative}
+.sn-brand{border-bottom-color:rgba(255,255,255,.16)}
+.sn-mark{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(4px)}
+.sn-list a{color:#e3e9f3}
+.sn-n{color:#9fb3d1}
+.sn-list a:hover{background:rgba(255,255,255,.10);color:#fff}
+.sn-list a.on{background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.sn-list a.on::before{background:#7fd0ff}
+.sn-list a.on .sn-n{color:#7fd0ff}
+.sn-foot{color:#b6c3d8;border-top-color:rgba(255,255,255,.16)}
+.sn-toggle{background:#1b2f6b}
 </style>
 </head>
 <body>
@@ -865,7 +893,7 @@ section[id],header[id]{scroll-margin-top:84px}
 
 <button class="sn-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidenav"><span></span><span></span><span></span></button>
 <nav class="sidenav" id="sidenav" aria-label="Secciones de la página">
-  <a class="sn-brand" href="#top"><span class="sn-mark">ML</span><span><b>Machine Learning</b><small>Curso 2026–2027</small></span></a>
+  <a class="sn-brand" href="#top"><span class="sn-mark">ML</span><span><b>Machine Learning para Clasificación</b></span></a>
   <ol class="sn-list">
     <li><a href="#sobre" data-sec="sobre"><span class="sn-n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span class="sn-t">Sobre este curso</span></a></li>
     <li><a href="#competencias" data-sec="competencias"><span class="sn-n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.2 0 3.8 1.5 4.3 4"/></svg><span class="sn-t">Competencias adquiridas</span></a></li>
@@ -881,7 +909,7 @@ section[id],header[id]{scroll-margin-top:84px}
   <canvas id="kmeans" aria-hidden="true"></canvas>
   <div class="shell">
     <p class="eyebrow">Curso 2026–2027</p>
-    <h1>Machine<span class="l2">Learning</span></h1>
+    <h1>Machine Learning<span class="l2">para Clasificación</span></h1>
     <p class="lede">Una introducción a los modelos de aprendizaje automático para tareas
       de clasificación. Desde la carga de datos hasta el despliegue de modelos.</p>
     <div class="legend" aria-hidden="true">
@@ -2177,7 +2205,7 @@ section[id],header[id]{scroll-margin-top:84px}
 
 <footer>
   <div class="foot-in">
-    <span>© 2026–2027 · Curso de Machine Learning</span>
+    <span>© 2026–2027 · Curso de Machine Learning para Clasificación</span>
   </div>
 </footer>
 
