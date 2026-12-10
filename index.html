@@ -779,6 +779,55 @@ footer{margin-top:72px;background:var(--void);color:var(--on-void-dim);padding:3
 .doc[open] .doc-hint::after{font-size:15.5px;margin-left:7px}
 @media (max-width:900px){.doc-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.doc-grid{grid-template-columns:1fr}.doc[open] .doc-meta{display:none}}
+
+/* ══════════════════ MENÚ LATERAL FIJO ══════════════════ */
+:root{--sn:268px}
+.sidenav{
+  position:fixed;left:0;top:0;bottom:0;width:var(--sn);z-index:60;
+  background:var(--void);color:var(--on-void);display:flex;flex-direction:column;
+  padding:26px 16px 20px;border-right:1px solid #1d2330;overflow-y:auto;
+}
+.sn-brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;padding:0 8px 22px;border-bottom:1px solid #222a38;margin-bottom:18px}
+.sn-mark{width:42px;height:42px;border-radius:11px;flex:none;display:grid;place-items:center;
+  font-family:var(--mono);font-weight:600;font-size:16px;color:#fff;
+  background:linear-gradient(135deg,#1f77b4,#9467bd)}
+.sn-brand b{display:block;font-size:17px;font-weight:600;line-height:1.2}
+.sn-brand small{display:block;font-family:var(--mono);font-size:13px;color:var(--on-void-dim);margin-top:2px}
+.sn-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.sn-list a{
+  display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:10px;
+  color:#c9d1dc;text-decoration:none;font-size:16.5px;line-height:1.25;position:relative;
+  transition:background .15s,color .15s;
+}
+.sn-list a svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sn-n{font-family:var(--mono);font-size:13px;color:#6f7a8b;width:20px;flex:none}
+.sn-list a:hover{background:#161c27;color:#fff}
+.sn-list a.on{background:#1b2433;color:#fff}
+.sn-list a.on::before{content:"";position:absolute;left:-16px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:#4fa3e0}
+.sn-list a.on .sn-n{color:#4fa3e0}
+.sn-list a:focus-visible{outline:2px solid #4fa3e0;outline-offset:2px}
+.sn-foot{margin-top:auto;padding:18px 10px 0;font-family:var(--mono);font-size:12.5px;color:#6f7a8b;border-top:1px solid #222a38}
+body{padding-left:var(--sn)}
+section[id],header[id]{scroll-margin-top:84px}
+.sn-toggle,.sn-veil{display:none}
+@media (max-width:1100px){
+  body{padding-left:0}
+  .sidenav{transform:translateX(-100%);visibility:hidden;transition:transform .28s ease,visibility .28s}
+  body.sn-open .sidenav{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.4)}
+  .sn-toggle{
+    display:flex;flex-direction:column;justify-content:center;gap:5px;position:fixed;left:14px;top:14px;z-index:70;
+    width:48px;height:48px;border-radius:12px;border:0;cursor:pointer;padding:0 13px;
+    background:var(--void);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  .sn-toggle span{display:block;height:2px;background:#fff;border-radius:2px;transition:transform .2s,opacity .2s}
+  body.sn-open .sn-toggle{left:calc(var(--sn) + 12px)}
+  body.sn-open .sn-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  body.sn-open .sn-toggle span:nth-child(2){opacity:0}
+  body.sn-open .sn-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .sn-veil{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-veil[hidden]{display:none}
+}
+.comp{padding:76px 0 0}
+.comp .pillars{margin-top:0}
 </style>
 </head>
 <body>
@@ -814,7 +863,21 @@ footer{margin-top:72px;background:var(--void);color:var(--on-void-dim);padding:3
   </symbol>
 </svg>
 
-<header class="cover">
+<button class="sn-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidenav"><span></span><span></span><span></span></button>
+<nav class="sidenav" id="sidenav" aria-label="Secciones de la página">
+  <a class="sn-brand" href="#top"><span class="sn-mark">ML</span><span><b>Machine Learning</b><small>Curso 2026–2027</small></span></a>
+  <ol class="sn-list">
+    <li><a href="#sobre" data-sec="sobre"><span class="sn-n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span class="sn-t">Sobre este curso</span></a></li>
+    <li><a href="#competencias" data-sec="competencias"><span class="sn-n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.2 0 3.8 1.5 4.3 4"/></svg><span class="sn-t">Competencias adquiridas</span></a></li>
+    <li><a href="#materiales" data-sec="materiales"><span class="sn-n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg><span class="sn-t">Materiales del curso</span></a></li>
+    <li><a href="#evaluacion" data-sec="evaluacion"><span class="sn-n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM8.5 12l2 2 4-4.5"/></svg><span class="sn-t">Sistema de evaluación</span></a></li>
+    <li><a href="#profesorado" data-sec="profesorado"><span class="sn-n">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2"/></svg><span class="sn-t">Profesorado del curso</span></a></li>
+    <li><a href="#faq" data-sec="faq"><span class="sn-n">06</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.01"/></svg><span class="sn-t">Preguntas frecuentes</span></a></li>
+  </ol>
+  <p class="sn-foot">Universidad Miguel Hernández</p>
+</nav>
+<div class="sn-veil" hidden></div>
+<header class="cover" id="top">
   <canvas id="kmeans" aria-hidden="true"></canvas>
   <div class="shell">
     <p class="eyebrow">Curso 2026–2027</p>
@@ -876,6 +939,15 @@ footer{margin-top:72px;background:var(--void);color:var(--on-void-dim);padding:3
       </div>
     </div>
 
+  </div>
+</section>
+
+<section class="comp" id="competencias">
+  <div class="shell">
+    <header class="sec-head">
+      <h2>Competencias adquiridas</h2>
+      <p>Lo que te llevas además del machine learning: las dos competencias profesionales que la materia entrena y evalúa.</p>
+    </header>
     <div class="pillars">
       <article class="pillar">
         <p class="pillar-tag">Competencia 01</p>
@@ -2080,7 +2152,7 @@ footer{margin-top:72px;background:var(--void);color:var(--on-void-dim);padding:3
 
     </section>
 
-    <section class="faq-sec">
+    <section class="faq-sec" id="faq">
       <header class="sec-head">
         <h2>Preguntas frecuentes</h2>
       </header>
@@ -2347,5 +2419,25 @@ footer{margin-top:72px;background:var(--void);color:var(--on-void-dim);padding:3
 </script>
 <button class="to-top" type="button" aria-label="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>(function(){var b=document.querySelector('.to-top');addEventListener('scroll',function(){b.classList.toggle('show',scrollY>700)},{passive:true})})();</script>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.sn-list a'));
+  var map={}; links.forEach(function(a){map[a.dataset.sec]=a});
+  var secs=links.map(function(a){return document.getElementById(a.dataset.sec)}).filter(Boolean);
+  function spy(){
+    var y=window.scrollY+window.innerHeight*0.3, cur=null;
+    secs.forEach(function(s){ if(s.getBoundingClientRect().top+window.scrollY<=y) cur=s.id; });
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4) cur=secs[secs.length-1].id;
+    links.forEach(function(a){a.classList.toggle('on',a.dataset.sec===cur)});
+  }
+  addEventListener('scroll',spy,{passive:true}); addEventListener('resize',spy); spy();
+  var b=document.querySelector('.sn-toggle'), v=document.querySelector('.sn-veil');
+  function set(o){document.body.classList.toggle('sn-open',o); b.setAttribute('aria-expanded',o); b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú'); v.hidden=!o;}
+  b.addEventListener('click',function(){set(!document.body.classList.contains('sn-open'))});
+  v.addEventListener('click',function(){set(false)});
+  links.forEach(function(a){a.addEventListener('click',function(){set(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+})();
+</script>
 </body>
 </html>
