@@ -28,7 +28,7 @@ El diseño reproduce a propósito las competencias que el mercado laboral pide h
 | **08 · Laboratorio de aprendizaje supervisado** | Avanzado | Casos prácticos de aprendizaje supervisado. |
 | **09 · Proyectos de asesoría** | Avanzado | Encargos de clientes con datos reales: dosier de proyectos y bancos de datos. |
 
-En total hay **48 cuadernos de Colab**: 31 de teoría y 17 de laboratorio. Además hay **30 presentaciones en PDF** y los documentos de evaluación.
+En total hay **48 cuadernos de Colab**: 31 de teoría y 17 de laboratorio. Además están los documentos de evaluación.
 
 ## Competencias adquiridas
 
