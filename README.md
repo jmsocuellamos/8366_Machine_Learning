@@ -1,6 +1,6 @@
 # Machine Learning para Clasificación
 
-**Curso 2026–2027 · Universidad Miguel Hernández de Elche**
+**Universidad Miguel Hernández de Elche**
 
 Web del curso: **https://jmsocuellamos.github.io/8366_Machine_Learning/**
 
